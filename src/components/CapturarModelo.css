@@ -1,0 +1,268 @@
+/* Fondo y estilo global */
+body {
+  background-color: #0d1117; /* azul oscuro de fondo */
+  color: #fff;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+/* Contenedor principal */
+.capturar-container {
+  max-width: 1100px;
+  width: 100%;
+  margin: 20px;
+  padding: 20px;
+  background: #161b22;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Título */
+h2 {
+  color: #3a86ff; /* azul brillante para títulos */
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+/* Botones */
+button {
+  background-color: #0d2244;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  margin: 5px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease-in-out;
+}
+
+button:hover {
+  background-color: #ff6b6b; /* cambio de color al pasar el mouse */
+  transform: translateY(-2px) scale(1.03);
+}
+
+button:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+}
+
+button + button {
+  margin-left: 10px;
+}
+
+/* Sección de controles */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* Canvas */
+canvas {
+  border-radius: 10px;
+  background-color: #1b1f27;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+  display: block;
+  margin: 0 auto;
+}
+
+/* Info lateral o debajo del canvas */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+.info strong {
+  color: #000000;
+}
+
+/* Responsivo */
+@media (max-width: 800px) {
+  .capturar-container {
+    padding: 15px;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  canvas {
+    width: 100%;
+    height: auto;
+  }
+}
+***CapturarModelo.css***
+/* Contenedor principal centrado */
+.center-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(270deg, #0d1b2a, #1b263b, #3a0ca3);
+  background-size: 600% 600%;
+  animation: fondoAnimado 20s ease infinite;
+  color: #fff;
+  padding: 20px;
+}
+
+@keyframes fondoAnimado {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Contenedor de cámara + panel de caracteres */
+.main-container {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Canvas y botones debajo */
+.canvas-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.video-canvas {
+  border: 2px solid #3a86ff;
+  border-radius: 12px;
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* Botones */
+.button-row {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #3a86ff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+button:hover {
+  background: #5da1ff;
+  transform: translateY(-2px);
+}
+
+.back-btn {
+  background: #ff6b6b;
+}
+
+.back-btn:hover {
+  background: #ff4c4c;
+}
+
+/* Info del modelo */
+.modelo-info {
+  margin-top: 10px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Panel de caracteres */
+.char-panel-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.char-master-card {
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  width: 280px;
+}
+
+.char-master-card h3 {
+  text-align: center;
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+.char-section {
+  margin-bottom: 15px;
+}
+
+.char-section h4 {
+  margin-bottom: 8px;
+  font-size: 1rem;
+  color: #fff;
+}
+
+/* Grid para letras, números y operaciones */
+.char-panel {
+  display: grid;
+  gap: 6px;
+}
+
+.letras-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.numeros-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.simbolos-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Card de carácter */
+.char-card {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border-radius: 6px;
+  padding: 8px 0;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+  font-weight: bold;
+}
+
+.char-card:hover {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.05);
+}
+
+/* Card seleccionada */
+.char-card.captured {
+  background: #3a86ff;
+  color: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 0 10px #3a86ff;
+}
